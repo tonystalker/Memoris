@@ -2,7 +2,7 @@
 
 /**
  * Pricing — Free (outline) + Pro (filled) cards per design.md.
- * Both buttons scroll to #waitlist.
+ * Each card has its own inline EmailCapture wired to the correct source.
  * Pro card has "Early access pricing" badge.
  * GSAP stagger entrance.
  */
@@ -11,7 +11,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { staggerChildren } from '@/animations/sections'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import Button from '@/components/ui/Button'
+import EmailCapture from '@/components/ui/EmailCapture'
 
 const plans = [
   {
@@ -20,7 +20,7 @@ const plans = [
     price: '$0',
     description: 'Up to 50 saves/month, basic search',
     badge: null,
-    variant: 'ghost' as const,
+    source: 'pricing-free',
   },
   {
     id: 'pro',
@@ -28,7 +28,7 @@ const plans = [
     price: '$7',
     description: 'Unlimited saves, screenshot OCR, MCP access',
     badge: 'Early access pricing',
-    variant: 'primary' as const,
+    source: 'pricing-pro',
   },
 ]
 
@@ -90,9 +90,12 @@ export default function Pricing() {
                 </span>
               )}
               <div className="mt-auto pt-2">
-                <Button variant={plan.variant} href="#waitlist" className="w-full justify-center">
-                  Join the waitlist
-                </Button>
+                <EmailCapture
+                  source={plan.source}
+                  buttonLabel="Join the waitlist"
+                  successMessage="You're on the list!"
+                  className="w-full"
+                />
               </div>
             </div>
           ))}

@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-ash-grey block mb-3">
                 Stay updated
               </span>
-              <EmailCapture buttonLabel="Subscribe" successMessage="Subscribed!" />
+              <EmailCapture source="footer" buttonLabel="Subscribe" successMessage="Subscribed!" />
             </div>
           </div>
           
