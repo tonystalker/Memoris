@@ -113,10 +113,14 @@ export async function POST(req: NextRequest) {
   const alreadyRegistered = data?.already_registered ?? false
 
   // 5. Send Resend notification only for brand-new signups
+  let emailError: string | null = null
   if (!alreadyRegistered) {
     try {
       const notificationEmail = process.env.NOTIFICATION_EMAIL ?? 'trymemoris@gmail.com'
-      await getResend().emails.send({
+      const result = await getResend().emails.send({
+        // 'onboarding@resend.dev' is Resend's shared sandbox domain.
+        // It only delivers to the email address registered on your Resend account.
+        // To send to any address, verify a custom domain at resend.com/domains.
         from: 'Memoris Waitlist <onboarding@resend.dev>',
         to: [notificationEmail],
         subject: `🎉 New waitlist signup — ${source}`,
@@ -131,11 +135,15 @@ export async function POST(req: NextRequest) {
           </div>
         `,
       })
+      if (result.error) {
+        emailError = `${result.error.name}: ${result.error.message}`
+        console.error('[waitlist] Resend error:', result.error)
+      }
     } catch (resendError) {
-      // Don't fail the whole request if email sending fails — signup is already saved
-      console.error('[waitlist] Resend error:', resendError)
+      emailError = resendError instanceof Error ? resendError.message : String(resendError)
+      console.error('[waitlist] Resend exception:', resendError)
     }
   }
 
-  return NextResponse.json({ ok: true, alreadyRegistered }, { status: 200 })
+  return NextResponse.json({ ok: true, alreadyRegistered, emailError }, { status: 200 })
 }
