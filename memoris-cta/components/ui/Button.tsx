@@ -49,8 +49,8 @@ export default function Button({
     if (!innerRef.current) return
     animate(
       innerRef.current,
-      { y: -2 },
-      { duration: 0.25, easing: 'cubic-bezier(.22,1,.36,1)' }
+      { transform: "translateY(-2px)" },
+      { duration: 0.25, ease: [0.22, 1, 0.36, 1] }
     )
   }
 
@@ -58,16 +58,16 @@ export default function Button({
     if (!innerRef.current) return
     animate(
       innerRef.current,
-      { y: 0 },
-      { duration: 0.5, easing: 'cubic-bezier(.34,1.56,.64,1)' }
+      { transform: "translateY(0px)" },
+      { duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }
     )
   }
 
   const baseStyles = 'relative inline-flex items-center justify-center rounded-[12px] text-sm font-medium tracking-[0.03em] cursor-pointer select-none transition-shadow duration-300 overflow-hidden'
 
   const variantStyles = {
-    primary: 'bg-[#f73b20] text-white border-0 hover:bg-[#f84d35] hover:shadow-[rgba(247,59,32,0.15)_0px_8px_24px_0px]',
-    ghost: 'bg-transparent text-[#f73b20] border border-[#f73b20] hover:bg-[rgba(247,59,32,0.05)]',
+    primary: 'bg-signal-orange text-white border-0 hover:bg-[#f84d35]',
+    ghost: 'bg-transparent text-signal-orange border border-signal-orange hover:bg-[rgba(247,59,32,0.05)]',
   }
 
   return (

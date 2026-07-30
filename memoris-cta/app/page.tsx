@@ -5,37 +5,45 @@
 
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import Hero from '@/components/sections/Hero'
-import SocialProof from '@/components/sections/SocialProof'
-import Features from '@/components/sections/Features'
-import HowItWorks from '@/components/sections/HowItWorks'
+import KnowledgeUniverse from '@/components/universe/KnowledgeUniverse'
+import BackgroundAmbient from '@/components/layout/BackgroundAmbient'
+
+// We will build these scenes next
+import HeroScene from '@/components/scenes/HeroScene'
+import CaptureScene from '@/components/scenes/CaptureScene'
+import UnderstandScene from '@/components/scenes/UnderstandScene'
+import ConnectScene from '@/components/scenes/ConnectScene'
+import SearchScene from '@/components/scenes/SearchScene'
+
 import UseCases from '@/components/sections/UseCases'
 import Pricing from '@/components/sections/Pricing'
 import FAQ from '@/components/sections/FAQ'
-import FinalCTA from '@/components/sections/FinalCTA'
-
-import BackgroundSceneLoader from '@/components/three/BackgroundSceneLoader'
 
 export default function Page() {
   return (
     <>
-      {/* Three.js ambient background — fixed, z-index -1, pointer-events none */}
-      <BackgroundSceneLoader />
+      <BackgroundAmbient />
+      <KnowledgeUniverse />
 
-      <Navbar />
+      {/* The main scroll container for the UI layers */}
+      <div className="relative z-10 pointer-events-none">
+        <Navbar />
 
-      <main id="main-content">
-        <Hero />
-        <SocialProof />
-        <Features />
-        <HowItWorks />
-        <UseCases />
-        <Pricing />
-        <FAQ />
-        <FinalCTA />
-      </main>
-
-      <Footer />
+        <main id="main-content" className="flex flex-col">
+          <HeroScene />
+          <CaptureScene />
+          <UnderstandScene />
+          <ConnectScene />
+          <SearchScene />
+          
+          <div className="bg-paper-white pointer-events-auto">
+            <UseCases />
+            <Pricing />
+            <FAQ />
+            <Footer />
+          </div>
+        </main>
+      </div>
     </>
   )
 }

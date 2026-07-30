@@ -10,8 +10,8 @@ export default function HeroHeadline() {
   return (
     <h1
       id="hero-headline"
-      className="font-medium text-[#360802] max-w-4xl mb-6 tracking-[0.01em] will-animate"
-      style={{ fontSize: 'clamp(54px, 6.5vw, 106px)', lineHeight: 0.95 }}
+      className="font-medium text-ink-roast max-w-4xl mb-10 tracking-[0.01em] will-animate"
+      style={{ fontSize: 'clamp(44px, 5.5vw, 88px)', lineHeight: 1.02 }}
     >
       Everything you save,
       <br />

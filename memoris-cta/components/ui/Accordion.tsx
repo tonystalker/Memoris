@@ -61,7 +61,7 @@ export default function Accordion({ items, className }: AccordionProps) {
               aria-controls={contentId}
               className="w-full flex items-center justify-between py-5 text-left group"
             >
-              <span className="text-base font-medium text-[#360802] pr-8 leading-snug group-hover:text-[#f73b20] transition-colors duration-200">
+              <span className="text-base font-medium text-ink-roast pr-8 leading-snug group-hover:text-signal-orange transition-colors duration-200">
                 {item.question}
               </span>
               {/* Chevron rotates on open */}
@@ -85,7 +85,7 @@ export default function Accordion({ items, className }: AccordionProps) {
               }}
               style={{ height: 0, overflow: 'hidden', opacity: 0 }}
             >
-              <p className="text-sm leading-relaxed text-[#360802] opacity-70 pb-5 max-w-2xl">
+              <p className="text-sm leading-relaxed text-ink-roast opacity-70 pb-5 max-w-2xl">
                 {item.answer}
               </p>
             </div>

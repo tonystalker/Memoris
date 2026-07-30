@@ -6,7 +6,7 @@
  */
 
 import { useLenis as useReactLenis } from 'lenis/react'
-import type { Lenis } from 'lenis'
+import type Lenis from 'lenis'
 
 export function useLenis() {
   return useReactLenis() as Lenis | undefined

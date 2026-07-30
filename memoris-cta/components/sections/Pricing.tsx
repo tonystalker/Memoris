@@ -46,48 +46,45 @@ export default function Pricing() {
     <section
       ref={sectionRef}
       id="pricing"
-      className="py-[80px] max-sm:py-14"
+      className="py-[120px] max-sm:py-20 relative z-10 bg-white"
       aria-labelledby="pricing-heading"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
-        <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#ababab] mb-4">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+        <p className="text-xs font-medium uppercase tracking-[0.1em] text-ash-grey mb-4">
           Pricing preview
         </p>
 
         <h2
           id="pricing-heading"
-          className="font-medium text-[#360802] mb-16 leading-tight"
-          style={{ fontSize: 44 }}
+          className="font-medium text-ink-roast mb-16 leading-tight text-5xl md:text-6xl"
         >
           Simple pricing.
           <br />
           No surprises.
         </h2>
 
-        <div data-pricing-grid className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl">
+        <div data-pricing-grid className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl">
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className="rounded-[16px] p-8 flex flex-col gap-4 bg-white transition-all duration-300 hover:-translate-y-1"
-              style={{ boxShadow: 'rgba(0, 0, 0, 0.05) 0px -4px 16px 0px' }}
+              className={`rounded-[16px] p-8 flex flex-col gap-5 bg-paper-white transition-all duration-500 hover:-translate-y-1 relative border ${plan.id === 'pro' ? 'border-signal-orange sm:scale-105 z-10 shadow-lg' : 'border-black/5 shadow-md mt-0 sm:mt-4 mb-0 sm:mb-4'}`}
             >
-              <span className="text-sm font-medium uppercase tracking-[0.03em] text-[#360802]">
+              <span className="text-sm font-medium uppercase tracking-[0.03em] text-ink-roast">
                 {plan.name}
               </span>
               <p
-                className="font-medium text-[#360802] leading-tight"
+                className="font-medium text-ink-roast leading-tight"
                 style={{ fontSize: 33 }}
               >
                 {plan.price}{' '}
-                <span className="text-sm font-normal text-[#ababab]">/mo</span>
+                <span className="text-sm font-normal text-ash-grey">/mo</span>
               </p>
-              <p className="text-sm leading-relaxed text-[#360802] opacity-80">
+              <p className="text-sm leading-relaxed text-ink-roast opacity-80">
                 {plan.description}
               </p>
               {plan.badge && (
                 <span
-                  className="self-start text-[11px] font-medium tracking-[0.04em] text-[#f73b20] px-3 py-1 rounded-full"
-                  style={{ backgroundColor: 'rgba(247,59,32,0.05)' }}
+                  className="self-start text-[11px] font-medium tracking-[0.04em] text-signal-orange px-3 py-1 rounded-full bg-[rgba(247,59,32,0.05)]"
                 >
                   {plan.badge}
                 </span>

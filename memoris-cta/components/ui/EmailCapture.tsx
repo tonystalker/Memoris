@@ -72,7 +72,7 @@ export default function EmailCapture({
         role="status"
         aria-live="polite"
         className={clsx(
-          'flex items-center gap-2 text-sm font-medium text-[#f73b20]',
+          'flex items-center gap-2 text-sm font-medium text-signal-orange',
           className
         )}
         style={{ animation: 'fadeInUp 0.4s cubic-bezier(.22,1,.36,1) both' }}
@@ -116,8 +116,8 @@ export default function EmailCapture({
           aria-describedby={error ? `${inputId}-error` : undefined}
           disabled={loading}
           className={clsx(
-            'text-base rounded-[16px] bg-[rgba(247,59,32,0.05)] text-[#360802]',
-            'placeholder:text-[#ababab] outline-none border-none w-72 max-sm:w-full',
+            'text-subheading font-medium tracking-subheading rounded-[16px] bg-[rgba(247,59,32,0.05)] text-ink-roast',
+            'placeholder:text-ash-grey outline-none border-none w-80 max-sm:w-full',
             'transition-shadow duration-200 focus:shadow-[0_0_0_2px_rgba(247,59,32,0.15)]',
             'disabled:opacity-60',
             error && 'shadow-[0_0_0_2px_rgba(247,59,32,0.4)]'
@@ -136,7 +136,7 @@ export default function EmailCapture({
         onClick={handleSubmit}
         disabled={loading}
         aria-busy={loading}
-        className="text-sm font-medium tracking-[0.03em] text-white bg-[#f73b20] rounded-[12px] border-none cursor-pointer whitespace-nowrap transition-all duration-200 hover:bg-[#f84d35] hover:-translate-y-0.5 hover:shadow-[rgba(247,59,32,0.1)_0px_8px_24px_0px] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="text-sm font-medium tracking-[0.03em] text-white bg-signal-orange rounded-[12px] border-none cursor-pointer whitespace-nowrap transition-all duration-200 hover:bg-[#f84d35] hover:-translate-y-0.5 hover:shadow-[rgba(247,59,32,0.1)_0px_8px_24px_0px] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ padding: '8px 16px' }}
       >
         {loading ? 'Sending…' : buttonLabel}

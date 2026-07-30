@@ -54,17 +54,15 @@ export default function FAQ() {
   }, { scope: sectionRef })
 
   return (
-    <section ref={sectionRef} className="py-[80px] max-sm:py-14" aria-labelledby="faq-heading">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#ababab] mb-4">
+    <section ref={sectionRef} className="py-[120px] max-sm:py-20 relative z-10 bg-paper-white" aria-labelledby="faq-heading">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+        <p className="text-xs font-medium uppercase tracking-[0.1em] text-ash-grey mb-4">
           Questions
         </p>
 
         <h2
           id="faq-heading"
-          data-faq-heading
-          className="font-medium text-[#360802] mb-16 leading-tight"
-          style={{ fontSize: 44 }}
+          className="text-heading md:text-heading-lg font-medium tracking-heading-lg text-ink-roast leading-heading-lg mb-16"
         >
           Common questions
         </h2>

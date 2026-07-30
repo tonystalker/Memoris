@@ -19,11 +19,11 @@ export const DURATION = {
 
 export const EASE = {
   /** Primary easing — all entrances and exits */
-  out: 'cubic-bezier(.22,1,.36,1)',
+  out: 'power3.out',
   /** Smooth transitions between states */
-  inOut: 'cubic-bezier(.65,0,.35,1)',
+  inOut: 'power3.inOut',
   /** Magnetic button release — spring overshoot */
-  spring: 'cubic-bezier(.34,1.56,.64,1)',
+  spring: 'back.out(1.5)',
   /** Shader uniforms, continuous loops */
   linear: 'none',
 } as const

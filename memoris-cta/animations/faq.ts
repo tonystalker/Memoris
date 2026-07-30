@@ -18,8 +18,8 @@ export function openAccordion(content: HTMLElement): gsap.core.Tween {
   return gsap.to(content, {
     height,
     opacity: 1,
-    duration: DURATION.normal,
-    ease: EASE.out,
+    duration: 0.6,
+    ease: 'power3.inOut',
     onComplete: () => {
       content.style.height = 'auto'
       content.style.overflow = 'visible'
@@ -38,7 +38,7 @@ export function closeAccordion(content: HTMLElement): gsap.core.Tween {
   return gsap.to(content, {
     height: 0,
     opacity: 0,
-    duration: DURATION.fast,
-    ease: EASE.inOut,
+    duration: 0.5,
+    ease: 'power3.inOut',
   })
 }

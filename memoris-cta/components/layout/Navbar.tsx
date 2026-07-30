@@ -50,7 +50,7 @@ export default function Navbar() {
         {/* Wordmark */}
         <a
           href="/"
-          className="text-base font-medium tracking-[0.02em] text-[#360802] hover:text-[#f73b20] transition-colors duration-200"
+          className="text-base font-medium tracking-[0.02em] text-ink-roast hover:text-signal-orange transition-colors duration-200"
           aria-label="Memoris home"
         >
           Memoris
@@ -64,14 +64,14 @@ export default function Navbar() {
               <a
                 key={label}
                 href={href}
-                className="relative text-sm text-[#360802] opacity-60 hover:opacity-100 transition-opacity duration-200 group"
+                className="relative text-body text-ink-roast opacity-60 hover:opacity-100 transition-opacity duration-200 group"
                 onClick={(e) => {
                   e.preventDefault()
                   document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
                 }}
               >
                 {label}
-                <span className="absolute -bottom-0.5 left-0 w-full h-px bg-[#f73b20] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+                <span className="absolute -bottom-0.5 left-0 w-full h-px bg-signal-orange scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
               </a>
             )
           })}

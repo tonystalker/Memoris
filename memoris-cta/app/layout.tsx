@@ -8,6 +8,7 @@ import './globals.css'
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://memoris.app'),
   title: 'Memoris — Everything you save, in one place you can actually search',
   description:
     'Bookmarks, screenshots, and links — captured automatically, tagged with AI, and searchable the moment you need them. Even your AI agents can search it via MCP.',
@@ -56,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full bg-[#ffffff] text-[#360802] antialiased overflow-x-hidden">
+      <body className="min-h-full bg-paper-white text-ink-roast antialiased">
         {/* Accessibility: skip to main content */}
         <a href="#main-content" className="skip-link">
           Skip to main content
